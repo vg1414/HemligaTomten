@@ -95,11 +95,10 @@ footer{text-align:center;font-size:.72rem;color:rgba(255,225,190,.35);padding:10
 </main>
 <footer>Made by: David Hefner</footer>
 
-<script src="santa-crypto.js?v=1"></script>
+<script src="santa-crypto.js?v=2"></script>
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const ITER = 300000;
 const KEY = 'santa-skapa-utkast';
 const LAST = 'santa-skapa-senaste'; // senaste lottningen (länkar + koder), bara i den här webbläsaren
 
@@ -210,18 +209,15 @@ $('#drawBtn').onclick = async () => {
   $('#result').innerHTML = '';
   const btn = $('#drawBtn'); btn.disabled = true; btn.textContent = '🔐 Krypterar…';
   try {
-    const used = new Set(), pins = {}, people = [];
+    const used = new Set(), pins = {};
     const sorted = st.names.slice().sort((a, b) => a.localeCompare(b, 'sv'));
-    for (const n of sorted) {
-      pins[n] = SantaCrypto.makePin(used);
-      people.push(await SantaCrypto.encryptFor(n, pins[n], { to: map[n] }, ITER));
-    }
-    const data = Object.assign({ v: 1, id: SantaCrypto.makeId() }, info(), { iterations: ITER, people });
-    const hash = await SantaCrypto.pack(data);
-    // Kontroll: packa upp länken, dekryptera allt och se att det blev en giltig lottning (utan att visa den)
-    const back = await SantaCrypto.unpack(hash);
+    for (const n of sorted) pins[n] = SantaCrypto.makePin(used);
+    const data = info();
+    const hash = await SantaCrypto.makeGroup(data, sorted, map, pins);
+    // Kontroll: läs länken, dekryptera allt och se att det blev en giltig lottning (utan att visa den)
+    const back = SantaCrypto.readGroup(hash);
     const got = [];
-    for (const p of back.people) got.push((await SantaCrypto.decryptFor(p, pins[p[0]], ITER)).to);
+    for (const p of back.people) got.push((await SantaCrypto.decryptFor(back, p, pins[p.name])).to);
     const valid = new Set(got).size === sorted.length && sorted.every((n, i) => got[i] !== n && sorted.includes(got[i]));
     if (!valid) throw new Error('kontroll');
     const r = { title: data.title, link: new URL('./', location.href).href + '#d=' + hash, people: sorted.map((n) => [n, pins[n]]) };

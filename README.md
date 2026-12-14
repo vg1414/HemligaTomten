@@ -17,11 +17,11 @@ Bygger på [SecretSanta](https://github.com/vg1414/SecretSanta) (Davids egen fam
 - **Trasig (avklippt) länk** ger ett tydligt meddelande.
 
 ## Så fungerar det (ingen server)
-1. På skapa-sidan lottas allt i webbläsaren. Varje persons resultat krypteras (AES-GCM, nyckel ur PIN + namn med PBKDF2 i 300 000 varv) och fylls ut till fast längd, så att längden inte avslöjar namnet.
-2. Hela lottningen (namn, info och krypterade resultat) görs om till JSON, komprimeras (deflate) och läggs i länken efter `#d=`. En personlig länk har dessutom `&n=<nummer>&k=<kod>`.
+1. På skapa-sidan lottas allt i webbläsaren. Varje deltagares mottagare sparas som ett nummer (1 byte) och krypteras med AES-GCM. Nyckeln tas fram ur PIN + namn med PBKDF2 i 300 000 varv. Kontrollsumman är 4 byte, så en felskriven kod upptäcks (risken att fel kod godkänns är 1 på 4 miljarder).
+2. Allt packas binärt: version, flaggor, gemensam salt (16 byte), antal, 5 byte per person och sist texterna (rubrik, info och namn). Sedan görs det om till base64url och läggs i länken efter `#d=`. En personlig länk har dessutom `&n=<nummer>&k=<kod>`.
 3. Delen efter `#` skickas aldrig till servern. GitHub Pages ser alltså inget, och inget sparas någonstans utom i länken.
-4. Ungefärlig länklängd: ca 1 000 tecken för 5 personer, 1 900 för 10 och 2 500 för 15.
-5. "Redan sett" sparas per grupp (slumpat id) i webbläsaren, så att flera grupper inte blandas ihop.
+4. Länkdelens längd: ca 90 tecken för 3 personer, 125 för 5, 225 för 10 och 280 för 14 (plus adressen och längre infotexter).
+5. "Redan sett" sparas per grupp (början av salten är gruppens id) i webbläsaren, så att flera grupper inte blandas ihop.
 
 ### Säkerhet, ärligt sagt
 Det räcker gott för en familj. Den som har allas koder (den som lottade) kan logga in som någon annan. Den som har länken kan i teorin prova alla 10 000 koder på sin egen dator, men det tar en stund på grund av PBKDF2. En personlig länk innehåller koden, så den ska bara skickas till rätt person.
