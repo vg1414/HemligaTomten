@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (delning)
+- Förhandsvisning när länken delas: bild (träskylt + paket), rubrik och text via Open Graph-taggar.
+- Riktiga ikoner (flik, iPhone-hemskärm) i stället för emoji-ikonen.
+
 ## 2026-12-14
 - Första versionen, byggd på SecretSanta. Vem som helst kan nu göra en egen lottning på skapa.html.
 - Lottningen ligger krypterad i länken (`#d=…`), så det behövs varken data.js, GitHub eller någon server.

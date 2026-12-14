@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<!-- Ritar delningsbilden och ikonerna. Fotograferas av verktyg/skapa-bilder.js. ?v=og eller ?v=ikon -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,900&family=Figtree:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+.wood{position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,170,80,.32),transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 120%,rgba(0,0,0,.55),transparent 60%),
+    repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.35) 118px 121px,rgba(255,200,150,.05) 121px 123px),
+    linear-gradient(180deg,#4a2416,#3a1a10 40%,#2a120c)}
+.wood::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 160px 30px rgba(0,0,0,.55)}
+/* Paketet (samma som på sidan) */
+.gift{position:relative;width:190px;height:170px}
+.gift-body{position:absolute;left:0;right:0;bottom:0;height:130px;border-radius:6px 6px 10px 10px;
+  background:linear-gradient(90deg,transparent 42%,#ffd27a 42%,#e9a93f 50%,#ffd27a 58%,transparent 58%),
+    radial-gradient(circle at 25% 30%,rgba(255,255,255,.18) 0 4px,transparent 5px) 0 0/28px 28px,linear-gradient(180deg,#d8443a,#a82820);
+  box-shadow:inset 0 -14px 24px rgba(0,0,0,.28),0 24px 40px rgba(0,0,0,.55)}
+.gift-lid{position:absolute;left:-10px;right:-10px;top:40px;height:40px;border-radius:7px;z-index:2;
+  background:linear-gradient(90deg,transparent 43%,#ffd27a 43%,#e9a93f 50%,#ffd27a 57%,transparent 57%),linear-gradient(180deg,#e85a4e,#b82f26);
+  box-shadow:0 8px 14px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.2)}
+.bow{position:absolute;left:50%;top:-44px;width:110px;height:56px;margin-left:-55px}
+.glow{position:absolute;left:-90px;right:-90px;top:-40px;bottom:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,110,.4),transparent)}
+/* Delningsbild 1200×630 */
+#og{width:1200px;height:630px;display:none}
+#og .in{position:relative;z-index:2;display:flex;align-items:center;height:100%;padding:0 90px;gap:70px}
+.sign{padding:34px 50px 30px;border-radius:18px;text-align:center;transform:rotate(-1.5deg);
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 9px),linear-gradient(180deg,#8a4a28,#6b3519 55%,#5a2b14);
+  box-shadow:0 2px 0 #a8643a inset,0 -3px 0 rgba(0,0,0,.35) inset,0 24px 50px rgba(0,0,0,.55)}
+.sign h1{margin:0;font:900 96px/1 Fraunces,serif;color:#ffe2b0;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 0 30px rgba(255,190,100,.35)}
+.sign p{margin:12px 0 0;font:700 44px Caveat,cursive;color:#ffd79a}
+.lead{margin:30px 0 0;font:600 30px/1.35 Figtree,sans-serif;color:#f3dcc0;max-width:560px}
+.lead b{font:700 40px Caveat,cursive;color:#f3c56b}
+#og .gift{transform:scale(1.55);margin-left:50px}
+/* Ikon 512×512 */
+#ikon{width:512px;height:512px;display:none;place-items:center}
+#ikon .gift{z-index:2;transform:scale(1.55) translateY(14px)}
+body.og #og{display:block}body.ikon #ikon{display:grid}
+</style></head>
+<body>
+<div id="og" class="wood"><div class="in">
+  <div>
+    <div class="sign"><h1>Hemliga Tomten</h1><p>Tomteverkstaden</p></div>
+    <p class="lead">Lotta vem som ger julklapp till vem. Ingen ser vem som fått vem.<br><b>Tryck på din namnlapp!</b></p>
+  </div>
+  <div class="gift"><div class="glow"></div><div class="gift-lid"><svg class="bow" viewBox="0 0 110 56"><path d="M55 44 C 30 10, 4 14, 8 34 C 12 50, 40 48, 55 44 Z" fill="#f3c56b" stroke="#c8923a" stroke-width="3"/><path d="M55 44 C 80 10, 106 14, 102 34 C 98 50, 70 48, 55 44 Z" fill="#f3c56b" stroke="#c8923a" stroke-width="3"/><path d="M50 46 l-10 10 M60 46 l10 10" stroke="#c8923a" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="44" r="9" fill="#ffd98a" stroke="#c8923a" stroke-width="3"/></svg></div><div class="gift-body"></div></div>
+</div></div>
+<div id="ikon" class="wood">
+  <div class="gift"><div class="glow"></div><div class="gift-lid"><svg class="bow" viewBox="0 0 110 56"><path d="M55 44 C 30 10, 4 14, 8 34 C 12 50, 40 48, 55 44 Z" fill="#f3c56b" stroke="#c8923a" stroke-width="3"/><path d="M55 44 C 80 10, 106 14, 102 34 C 98 50, 70 48, 55 44 Z" fill="#f3c56b" stroke="#c8923a" stroke-width="3"/><path d="M50 46 l-10 10 M60 46 l10 10" stroke="#c8923a" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="44" r="9" fill="#ffd98a" stroke="#c8923a" stroke-width="3"/></svg></div><div class="gift-body"></div></div>
+</div>
+<script>document.body.className = new URLSearchParams(location.search).get('v') || 'og';</script>
+</body></html>

@@ -15,6 +15,7 @@ Bygger på [SecretSanta](https://github.com/vg1414/SecretSanta) (Davids egen fam
 - **Gruppens sida:** samma som originalet. Namnlappar, PIN-ark som går att svepa ner, dragningsshow med säck, karusell, paket, konfetti och klockspel, uppdragskort, infoskyltar, snö, ljusslinga och ljud.
 - **Personlig länk:** hälsar personen med namn, lyfter fram hennes eller hans lapp och skriver i koden av sig själv.
 - **Trasig (avklippt) länk** ger ett tydligt meddelande.
+- **Förhandsvisning när länken delas** (SMS, iMessage, WhatsApp, Messenger): bild med träskylten och paketet, rubrik och kort text (Open Graph-taggar). Samma för alla grupper, eftersom delen efter # aldrig skickas till den som hämtar förhandsvisningen. Riktig ikon för flikar och iPhones hemskärm.
 
 ## Så fungerar det (ingen server)
 1. På skapa-sidan lottas allt i webbläsaren. Varje deltagares mottagare sparas som ett nummer (1 byte) och krypteras med AES-GCM. Nyckeln tas fram ur PIN + namn med PBKDF2 i 300 000 varv. Kontrollsumman är 4 byte, så en felskriven kod upptäcks (risken att fel kod godkänns är 1 på 4 miljarder).
@@ -33,6 +34,8 @@ Det räcker gott för en familj. Den som har allas koder (den som lottade) kan l
 | `skapa.html` | Lottning, koder och länkar |
 | `santa-crypto.js` | Kryptering, lottning och länkformat (delas av båda sidorna) |
 | `demo.js` | Färdig demolottning (alla koder 1234) |
+| `bilder/` | Delningsbild (`dela.jpg`, 1200×630) och ikoner |
+| `verktyg/bilder.html` + `verktyg/skapa-bilder.js` | Ritar och fotograferar bilderna (`node verktyg/skapa-bilder.js`, kräver Chromium) |
 | `verktyg/skapa-demo.js` | Skapar en ny `demo.js` (`node verktyg/skapa-demo.js`) |
 
 Made by: David Hefner
