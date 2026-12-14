@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Tomtens kontor – gör en lottning</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c0322a;--gold:#f3c56b;--cream:#fbf1de;--ink:#3b2116;--pine:#1f5a42}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,170,80,.25),transparent 70%),linear-gradient(180deg,#4a2416,#2a120c)}
+main{max-width:720px;margin:0 auto;padding:36px 16px 60px}
+h1{font-family:Fraunces,serif;font-weight:900;color:#ffe2b0;text-align:center;margin:0 0 4px;font-size:2.4rem}
+.tagline{text-align:center;color:#f0cfa5;font-family:Caveat,cursive;font-size:1.4rem;margin:0 0 26px}
+.card{background:linear-gradient(170deg,#fff8ea,var(--cream));border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.card h2{font-family:Fraunces,serif;margin:0 0 4px;font-size:1.25rem}
+.card .hint{margin:0 0 14px;color:#86603f;font-size:.88rem;line-height:1.45}
+label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8d5f34;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border-radius:10px;border:1.5px solid #e0c79c;background:#fffdf8;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(192,50,42,.15)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.add{display:flex;gap:8px}
+.add input{flex:1}
+.btn{appearance:none;border:0;cursor:pointer;font:600 .95rem Figtree,sans-serif;padding:11px 18px;border-radius:999px;color:#fff7ea;
+  background:linear-gradient(180deg,#e2574b,var(--red));box-shadow:0 4px 14px rgba(192,50,42,.35);white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #e0c79c}
+.btn.big{display:block;width:100%;padding:16px;font-size:1.15rem;background:linear-gradient(180deg,#ffd98a,#c8923a);color:#3b2116}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-radius:999px;background:#f1dfbd;font-weight:600}
+.chip button{border:0;background:rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;cursor:pointer;color:var(--ink)}
+.count{font-size:.85rem;color:#86603f;margin-top:8px}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+.check input{width:auto}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td{padding:9px 6px;border-bottom:1px dashed #e0c79c;font-size:1.05rem}
+td.pin{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.2em;text-align:right;color:var(--red)}
+.ok{background:#e6f3ea;border-radius:10px;padding:12px 14px;color:var(--pine);font-size:.92rem;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+a.btn{display:inline-block;text-decoration:none}
+.back{display:inline-block;color:#f0cfa5;font-size:.9rem;text-decoration:none;margin:0 0 14px}
+.linkbox{display:flex;gap:8px;margin-top:6px}
+.linkbox input{flex:1;min-width:0;font-size:.85rem;color:#86603f}
+td.act{text-align:right;width:1%;white-space:nowrap}
+.btn.small{padding:7px 12px;font-size:.82rem}
+.card h3{font-family:Fraunces,serif;font-size:1.05rem;margin:18px 0 2px}
+footer{text-align:center;font-size:.72rem;color:rgba(255,225,190,.35);padding:10px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Till startsidan</a>
+  <h1>🎅 Tomtens kontor</h1>
+  <p class="tagline">Här gör du lottningen. Ingen, inte ens du, ser vem som fått vem.</p>
+
+  <section class="card">
+    <h2>1. Om julklappsutbytet</h2>
+    <p class="hint">Syns på startsidan. Lämna tomt det som inte ska visas.</p>
+    <label for="title">Rubrik</label><input id="title" placeholder="Hemliga Tomten">
+    <label for="subtitle">Underrubrik</label><input id="subtitle" placeholder="Tomteverkstaden · 2026">
+    <div class="grid">
+      <div><label for="budget">Budget</label><input id="budget" placeholder="t.ex. 300 kr"></div>
+      <div><label for="date">Datum &amp; tid</label><input id="date" type="datetime-local"></div>
+    </div>
+    <label for="place">Plats</label><input id="place" placeholder="t.ex. Hemma hos mormor">
+    <label for="note">Meddelande (valfritt)</label><textarea id="note" rows="2" placeholder="t.ex. Ta med glögg!"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>2. Deltagare</h2>
+    <p class="hint">Skriv ett namn och tryck Enter. Du kan också klistra in flera namn på en gång, ett per rad.</p>
+    <div class="add"><input id="nameIn" placeholder="Namn" maxlength="30"><button class="btn" id="addName">Lägg till</button></div>
+    <div class="chips" id="names"></div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Undantag</h2>
+    <p class="hint">Par som inte får dra varandra (gäller åt båda hållen), till exempel sambos.</p>
+    <div class="add"><select id="exA"></select><select id="exB"></select><button class="btn" id="addEx">+</button></div>
+    <div class="chips" id="exList"></div>
+    <label class="check"><input type="checkbox" id="mutual"> Undvik att två personer får varandra (A→B och B→A)</label>
+  </section>
+
+  <section class="card">
+    <button class="btn big" id="drawBtn">🎁 Gör lottningen</button>
+    <p class="err" id="err"></p>
+    <div id="result"></div>
+  </section>
+
+</main>
+<footer>Made by: David Hefner</footer>
+
+<script src="santa-crypto.js?v=1"></script>
+<script>
+(() => {
+const $ = (s) => document.querySelector(s);
+const ITER = 300000;
+const KEY = 'santa-skapa-utkast';
+const LAST = 'santa-skapa-senaste'; // senaste lottningen (länkar + koder), bara i den här webbläsaren
+
+let st = JSON.parse(localStorage.getItem(KEY) || 'null') || { names: [], ex: [], mutual: true, info: {} };
+const fields = ['title', 'subtitle', 'budget', 'date', 'place', 'note'];
+fields.forEach((f) => { $('#' + f).value = st.info[f] || ''; $('#' + f).oninput = save; });
+$('#mutual').checked = !!st.mutual; $('#mutual').onchange = save;
+
+function save() {
+  fields.forEach((f) => (st.info[f] = $('#' + f).value.trim()));
+  st.mutual = $('#mutual').checked;
+  localStorage.setItem(KEY, JSON.stringify(st));
+}
+
+function addNames(raw) {
+  raw.split(/[\n,;]+/).map((s) => s.trim().slice(0, 30)).filter(Boolean).forEach((n) => {
+    if (!st.names.some((x) => x.toLowerCase() === n.toLowerCase())) st.names.push(n);
+  });
+  save(); render();
+}
+$('#addName').onclick = () => { addNames($('#nameIn').value); $('#nameIn').value = ''; $('#nameIn').focus(); };
+$('#nameIn').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#addName').click(); } };
+$('#nameIn').addEventListener('paste', (e) => {
+  const t = e.clipboardData.getData('text'); if (/\n/.test(t)) { e.preventDefault(); addNames(t); }
+});
+$('#addEx').onclick = () => {
+  const a = $('#exA').value, b = $('#exB').value;
+  if (!a || !b || a === b) return;
+  if (!st.ex.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) st.ex.push([a, b]);
+  save(); render();
+};
+
+function chip(text, onX) {
+  const c = document.createElement('span'); c.className = 'chip';
+  const t = document.createElement('span'); t.textContent = text;
+  const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Ta bort'); x.onclick = onX;
+  c.append(t, x); return c;
+}
+function render() {
+  st.ex = st.ex.filter(([a, b]) => st.names.includes(a) && st.names.includes(b));
+  const nb = $('#names'); nb.innerHTML = '';
+  st.names.forEach((n, i) => nb.appendChild(chip(n, () => { st.names.splice(i, 1); save(); render(); })));
+  $('#count').textContent = st.names.length ? `${st.names.length} deltagare` : 'Inga deltagare än.';
+  const eb = $('#exList'); eb.innerHTML = '';
+  st.ex.forEach(([a, b], i) => eb.appendChild(chip(`${a} ⇄ ${b}`, () => { st.ex.splice(i, 1); save(); render(); })));
+  ['#exA', '#exB'].forEach((s) => {
+    const sel = $(s), v = sel.value; sel.innerHTML = '';
+    st.names.forEach((n) => { const o = document.createElement('option'); o.value = o.textContent = n; sel.appendChild(o); });
+    if (st.names.includes(v)) sel.value = v;
+  });
+  if (st.names.length > 1 && $('#exB').value === $('#exA').value) $('#exB').selectedIndex = 1;
+}
+render();
+
+function info() {
+  save();
+  const i = st.info, event = {};
+  // Tomma fält tas bort så att länken blir så kort som möjligt.
+  [['subtitle', 'subtitle'], ['budget', 'budget'], ['date', 'date'], ['place', 'place'], ['note', 'note']].forEach(([k, f]) => { if (i[f]) event[k] = i[f]; });
+  return { title: i.title || 'Hemliga Tomten', event };
+}
+
+/* Dela: telefonens dela-meny om den finns, annars kopiera. */
+async function share(btn, text, title) {
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title, text }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { prompt('Kopiera:', text); return; }
+  const old = btn.textContent; btn.textContent = '✔ Kopierat'; setTimeout(() => (btn.textContent = old), 1600);
+}
+
+function showResult(r) {
+  const box = $('#result');
+  box.innerHTML = `<div class="ok">✅ Klart! Lottningen är gjord och kontrollerad. Skicka länken och koderna till deltagarna. Resultatet syns bara när var och en loggar in.</div>
+    <h3>Gruppens länk</h3>
+    <p class="hint">Samma länk till alla. Var och en trycker på sitt namn och skriver sin kod.</p>
+    <div class="linkbox"><input readonly id="groupLink"><button class="btn small" id="shareGroup">Dela</button></div>
+    <h3>Koder</h3>
+    <p class="hint">Eller skicka en personlig länk till var och en, då behövs ingen kod.</p>
+    <table id="pins"></table>
+    <div class="row"><button class="btn ghost" id="cp">📋 Kopiera alla koder</button><a class="btn ghost" id="open" target="_blank" rel="noopener">Öppna sidan</a></div>
+    <p class="hint" style="margin-top:14px">Koderna och länkarna sparas bara i den här webbläsaren. Spara dem någon annanstans också, de går inte att få fram på annat sätt.</p>`;
+  $('#groupLink').value = r.link;
+  $('#groupLink').onfocus = (e) => e.target.select();
+  $('#open').href = r.link;
+  $('#shareGroup').onclick = (e) => share(e.target, r.link, r.title);
+  const tb = $('#pins');
+  r.people.forEach(([n, pin], i) => {
+    const tr = document.createElement('tr');
+    const a = document.createElement('td'); a.textContent = n;
+    const b = document.createElement('td'); b.className = 'pin'; b.textContent = pin;
+    const c = document.createElement('td'); c.className = 'act';
+    const btn = document.createElement('button'); btn.className = 'btn small ghost'; btn.textContent = 'Personlig länk';
+    btn.onclick = () => share(btn, `${r.link}&n=${i}&k=${pin}`, r.title + ' – ' + n);
+    c.appendChild(btn); tr.append(a, b, c); tb.appendChild(tr);
+  });
+  $('#cp').onclick = () => share($('#cp'), r.people.map(([n, p]) => `${n}: ${p}`).join('\n'), r.title);
+}
+const last = JSON.parse(localStorage.getItem(LAST) || 'null');
+if (last) showResult(last);
+
+$('#drawBtn').onclick = async () => {
+  const err = $('#err'); err.textContent = '';
+  if (st.names.length < 3) { err.textContent = 'Det behövs minst 3 deltagare.'; return; }
+  if (localStorage.getItem(LAST) && !confirm('Du har redan gjort en lottning här. En ny lottning ger alla nya koder och en ny länk. Fortsätta?')) return;
+  const map = SantaCrypto.draw(st.names, st.ex, st.mutual);
+  if (!map) { err.textContent = 'Det gick inte att lotta med de här undantagen. Ta bort något undantag eller kryssa ur "Undvik att två personer får varandra".'; return; }
+  $('#result').innerHTML = '';
+  const btn = $('#drawBtn'); btn.disabled = true; btn.textContent = '🔐 Krypterar…';
+  try {
+    const used = new Set(), pins = {}, people = [];
+    const sorted = st.names.slice().sort((a, b) => a.localeCompare(b, 'sv'));
+    for (const n of sorted) {
+      pins[n] = SantaCrypto.makePin(used);
+      people.push(await SantaCrypto.encryptFor(n, pins[n], { to: map[n] }, ITER));
+    }
+    const data = Object.assign({ v: 1, id: SantaCrypto.makeId() }, info(), { iterations: ITER, people });
+    const hash = await SantaCrypto.pack(data);
+    // Kontroll: packa upp länken, dekryptera allt och se att det blev en giltig lottning (utan att visa den)
+    const back = await SantaCrypto.unpack(hash);
+    const got = [];
+    for (const p of back.people) got.push((await SantaCrypto.decryptFor(p, pins[p[0]], ITER)).to);
+    const valid = new Set(got).size === sorted.length && sorted.every((n, i) => got[i] !== n && sorted.includes(got[i]));
+    if (!valid) throw new Error('kontroll');
+    const r = { title: data.title, link: new URL('./', location.href).href + '#d=' + hash, people: sorted.map((n) => [n, pins[n]]) };
+    localStorage.setItem(LAST, JSON.stringify(r));
+    showResult(r);
+    $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    err.textContent = 'Något gick fel. Försök igen.';
+  } finally {
+    btn.disabled = false; btn.textContent = '🎁 Gör lottningen';
+  }
+};
+})();
+</script>
+</body>
+</html>
